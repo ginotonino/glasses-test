@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Display</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #000; color: #fff;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  /* Display piccolo, sfondo nero (il nero e' trasparente su display see-through) */
+  main { box-sizing: border-box; min-height: 100%; padding: 16px;
+    display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  h1 { font-size: 28px; margin: 0; }
+  .clock { font-size: 48px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  p { font-size: 20px; margin: 0; color: #cfd8dc; }
+  button { font-size: 22px; padding: 14px 18px; border: 2px solid #4fc3f7;
+    background: transparent; color: #4fc3f7; border-radius: 12px; }
+  button:focus, button:active { background: #4fc3f7; color: #000; outline: none; }
+  .count { font-size: 32px; color: #81c784; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ciao dagli occhiali</h1>
+  <div class="clock" id="clock">--:--:--</div>
+  <p>Pagina di prova: testo grande, alto contrasto, pochi elementi.</p>
+  <button id="btn">Tocca qui</button>
+  <div class="count" id="count">Tocchi: 0</div>
+</main>
+<script>
+  const clock = document.getElementById('clock');
+  const tick = () => clock.textContent = new Date().toLocaleTimeString('it-IT');
+  tick(); setInterval(tick, 1000);
+  let n = 0;
+  document.getElementById('btn').addEventListener('click', () => {
+    document.getElementById('count').textContent = 'Tocchi: ' + (++n);
+  });
+</script>
+</body>
+</html>
